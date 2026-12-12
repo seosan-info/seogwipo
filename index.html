@@ -2225,7 +2225,8 @@ function renderSubs(){
     /* 1줄: 거리 · 2줄: 유형 — 두 조건은 AND로 함께 걸린다 */
     el.subs.classList.add('on');
     el.subs.innerHTML =
-      chipRow(null, KID_BANDS.map(([id, label]) => [id, label, kidBandCount(id), state.sub === id]), 'sub', 'kidbar')
+      chipRow(null, KID_BANDS.map(([id, label]) => [id, label, kidBandCount(id), state.sub === id])
+          .filter(r => r[2] > 0 || r[0] === 'all' || r[3]), 'sub', 'kidbar')
       + chipRow('유형', KID_TYPES.map(([id, label]) => [id, label, kidTypeCount(id), state.kt === id])
           .filter(r => r[2] > 0 || r[3] || r[0] === 'all'), 'kt', 'kidbar');
     return;
