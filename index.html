@@ -2947,7 +2947,7 @@ if (geobtn) geobtn.addEventListener('click', () => {
 
 
 function render(){
-  document.body.dataset.tier = curTier;
+  document.body.dataset.tier = state.tier;
   if (state.tier === 'fav') renderFav();
   else if (state.tier === 'hotdeal') renderHotdeal();
   else if (state.tier === 'bus') renderBus();
